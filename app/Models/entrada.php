@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Entrada extends Model
@@ -15,7 +16,6 @@ class Entrada extends Model
         'tipo',
         'ativa',
     ];
-
     protected $casts = [
         'valor' => 'decimal:2',
         'ativa' => 'boolean',
@@ -23,6 +23,6 @@ class Entrada extends Model
 
     public function valoresMensais(): HasMany
     {
-        return $this->hasMany('App\\Models\\EntradaMensal');
+        return $this->hasMany(EntradaMensal::class);
     }
 }

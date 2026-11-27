@@ -9,13 +9,19 @@ use Illuminate\Support\Facades\Auth;
 // TELA INICIAL
 // ==========================================
 
-Route::get('/', function () {
-    return view('tela-primaria', [
-        'rendasMensais' => collect(),
-        'totalRendas' => 0,
-    ]);
-})->name('tela-inicial');
+Route::get('/tela-primaria', function () {
 
+    $rendas = \App\Models\Entrada::where('user_id', Auth::id())
+        ->where('ativa', true)
+        ->get();
+
+    $totalRendas = $rendas->sum('valor');
+
+    return view('tela-primaria', [
+        'rendas' => $rendas,
+        'totalRendas' => $totalRendas,
+    ]);
+})->middleware('auth')->name('tela-primaria');
 // ==========================================
 // LOGIN
 // ==========================================
