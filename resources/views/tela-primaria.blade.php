@@ -64,7 +64,7 @@
                 <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
 
                     <div>
-                        <h2 class="fw-bold">Olá, Cliente!</h2>
+                        <h2 class="fw-bold">Olá, {{ Auth::user()->name }}!</h2>
 
                         <p class="text-secondary">
                             Veja como está sua vida financeira.
@@ -248,8 +248,9 @@
                                     <i class="bi bi-plus-circle"></i> Nova Renda
                                 </button>
                             </div>
-                            <input type="number" id="rendas" class="form-control mt-2" value="0" min="0" step="0.01">
-
+                            <div class="form-control mt-2">
+                                R$ {{ number_format($totalEntradas, 2, ',', '.') }}
+                            </div>
                         </div>
 
                     </div>
@@ -498,49 +499,49 @@
 
 
                 <script>
-                    let saldoBase = 0;
+                let saldoBase = 0;
 
-                    let metas = [];
+                let metas = [];
 
-                    let metaSelecionada = 0;
-                    let saldo = 0;
+                let metaSelecionada = 0;
+                let saldo = 0;
 
-                    function dinheiro(valor) {
-                        return Number(valor).toLocaleString('pt-BR', {
-                            style: 'currency',
-                            currency: 'BRL'
-                        });
-                    }
-
-                    function atualizarSaldo() {
-                        const totalGuardado = metas.reduce(
-                            (total, meta) => total + Number(meta.guardado || 0),
-                            0
-                        );
-
-                        saldo = Math.max(saldoBase - totalGuardado, 0);
-                        document.getElementById('saldoDisponivel').textContent =
-                            dinheiro(saldo);
-                    }
-
-                    document.addEventListener('saldo-financeiro-atualizado', (event) => {
-                        saldoBase = Math.max(Number(event.detail.saldo) || 0, 0);
-                        atualizarSaldo();
+                function dinheiro(valor) {
+                    return Number(valor).toLocaleString('pt-BR', {
+                        style: 'currency',
+                        currency: 'BRL'
                     });
+                }
 
-                    function renderizarMetas() {
+                function atualizarSaldo() {
+                    const totalGuardado = metas.reduce(
+                        (total, meta) => total + Number(meta.guardado || 0),
+                        0
+                    );
 
-                        const lista = document.getElementById('listaMetas');
+                    saldo = Math.max(saldoBase - totalGuardado, 0);
+                    document.getElementById('saldoDisponivel').textContent =
+                        dinheiro(saldo);
+                }
 
-                        lista.innerHTML = '';
+                document.addEventListener('saldo-financeiro-atualizado', (event) => {
+                    saldoBase = Math.max(Number(event.detail.saldo) || 0, 0);
+                    atualizarSaldo();
+                });
 
-                        metas.forEach((meta, index) => {
+                function renderizarMetas() {
 
-                            const porcentagem = meta.objetivo > 0 ?
-                                Math.min((meta.guardado / meta.objetivo) * 100, 100) :
-                                0;
+                    const lista = document.getElementById('listaMetas');
 
-                            lista.innerHTML += `
+                    lista.innerHTML = '';
+
+                    metas.forEach((meta, index) => {
+
+                        const porcentagem = meta.objetivo > 0 ?
+                            Math.min((meta.guardado / meta.objetivo) * 100, 100) :
+                            0;
+
+                        lista.innerHTML += `
             <div class="meta-item mb-4">
 
                 <div class="d-flex justify-content-between">
@@ -576,91 +577,91 @@
             </div>
         `;
 
-                        });
+                    });
 
-                        atualizarSaldo();
+                    atualizarSaldo();
+                }
+
+                function criarMeta() {
+
+                    const nome = document.getElementById('nomeMeta').value.trim();
+
+                    const objetivo = Number(
+                        document.getElementById('objetivoMeta').value
+                    );
+
+                    if (!nome || !Number.isFinite(objetivo) || objetivo <= 0) {
+                        alert('Preencha o nome e um valor válido para a meta.');
+                        return;
                     }
 
-                    function criarMeta() {
+                    metas.push({
+                        nome: nome,
+                        objetivo: objetivo,
+                        guardado: 0
+                    });
 
-                        const nome = document.getElementById('nomeMeta').value.trim();
+                    document.getElementById('nomeMeta').value = '';
+                    document.getElementById('objetivoMeta').value = '';
 
-                        const objetivo = Number(
-                            document.getElementById('objetivoMeta').value
-                        );
-
-                        if (!nome || !Number.isFinite(objetivo) || objetivo <= 0) {
-                            alert('Preencha o nome e um valor válido para a meta.');
-                            return;
-                        }
-
-                        metas.push({
-                            nome: nome,
-                            objetivo: objetivo,
-                            guardado: 0
-                        });
-
-                        document.getElementById('nomeMeta').value = '';
-                        document.getElementById('objetivoMeta').value = '';
-
-                        bootstrap.Modal.getInstance(
-                            document.getElementById('modalNovaMeta')
-                        ).hide();
-
-                        renderizarMetas();
-                    }
-
-                    function abrirTransferencia(index) {
-
-                        metaSelecionada = index;
-
-                        document.getElementById('saldoModal').textContent =
-                            dinheiro(saldo);
-
-                        document.getElementById('valorTransferencia').value = '';
-
-                        bootstrap.Modal.getOrCreateInstance(
-                            document.getElementById('modalTransferencia')
-                        ).show();
-                    }
-
-                    function transferirDinheiro() {
-
-                        const valor = Number(
-                            document.getElementById('valorTransferencia').value
-                        );
-
-                        if (!Number.isFinite(valor) || valor <= 0) {
-                            alert('Digite um valor válido.');
-                            return;
-                        }
-
-                        if (valor > saldo) {
-                            alert('Você não possui saldo suficiente.');
-                            return;
-                        }
-
-                        const meta = metas[metaSelecionada];
-
-                        if (meta.guardado + valor > meta.objetivo) {
-                            alert('Esse valor ultrapassa o objetivo da meta.');
-                            return;
-                        }
-
-                        saldo -= valor;
-
-                        meta.guardado += valor;
-
-                        bootstrap.Modal.getInstance(
-                            document.getElementById('modalTransferencia')
-                        ).hide();
-
-                        renderizarMetas();
-
-                        alert('Transferência realizada com sucesso!');
-                    }
+                    bootstrap.Modal.getInstance(
+                        document.getElementById('modalNovaMeta')
+                    ).hide();
 
                     renderizarMetas();
+                }
+
+                function abrirTransferencia(index) {
+
+                    metaSelecionada = index;
+
+                    document.getElementById('saldoModal').textContent =
+                        dinheiro(saldo);
+
+                    document.getElementById('valorTransferencia').value = '';
+
+                    bootstrap.Modal.getOrCreateInstance(
+                        document.getElementById('modalTransferencia')
+                    ).show();
+                }
+
+                function transferirDinheiro() {
+
+                    const valor = Number(
+                        document.getElementById('valorTransferencia').value
+                    );
+
+                    if (!Number.isFinite(valor) || valor <= 0) {
+                        alert('Digite um valor válido.');
+                        return;
+                    }
+
+                    if (valor > saldo) {
+                        alert('Você não possui saldo suficiente.');
+                        return;
+                    }
+
+                    const meta = metas[metaSelecionada];
+
+                    if (meta.guardado + valor > meta.objetivo) {
+                        alert('Esse valor ultrapassa o objetivo da meta.');
+                        return;
+                    }
+
+                    saldo -= valor;
+
+                    meta.guardado += valor;
+
+                    bootstrap.Modal.getInstance(
+                        document.getElementById('modalTransferencia')
+                    ).hide();
+
+                    renderizarMetas();
+
+                    alert('Transferência realizada com sucesso!');
+                }
+
+                renderizarMetas();
                 </script>
 
                 <!-- RESUMO DAS DESPESAS -->

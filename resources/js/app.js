@@ -103,114 +103,129 @@ if (despesaInput) {
     despesaInput.addEventListener('input', calcularSaldo);
 }
 
+
 // CADASTRAR RENDA
 const formRenda = document.getElementById('formRenda');
+
 if (formRenda) {
-    formRenda.addEventListener('submit', function (event) {
+    formRenda.addEventListener('submit', async function (event) {
         event.preventDefault();
 
         const valor = Number(document.getElementById('valorRenda').value);
+
         if (valor <= 0) {
             alert('Digite um valor válido!');
             return;
         }
 
-        fetch(formRenda.action, {
-            method: 'POST',
-            body: new FormData(formRenda),
-            headers: {
-                'X-Requested-With': 'XMLHttpRequest'
-            }
-        }).then(function (response) {
+        try {
+            const response = await fetch(formRenda.action, {
+                method: 'POST',
+                body: new FormData(formRenda),
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Accept': 'application/json'
+                }
+            });
+
             if (!response.ok) {
-                throw new Error('Não foi possível cadastrar a renda.');
+                const erro = await response.text();
+
+                console.error('Erro do servidor:', response.status, erro);
+
+                alert('Erro ao cadastrar. Código HTTP: ' + response.status);
+                return;
             }
 
-            const rendaAtual = Number(document.getElementById('rendas').value) || 0;
-            document.getElementById('rendas').value = rendaAtual + valor;
-            calcularSaldo();
+            alert('Renda cadastrada com sucesso!');
+
             formRenda.reset();
-            document.getElementById('dataRenda').value = new Date().toISOString().slice(0, 10);
+
             fecharModal();
-        }).catch(function () {
-            alert('Não foi possível cadastrar a renda.');
-        });
+
+            window.location.reload();
+
+        } catch (error) {
+            console.error('Erro na requisição:', error);
+            alert('Falha na comunicação com o servidor.');
+        }
     });
 }
+
 
 // CADASTRAR DESPESA
 const formDespesa = document.getElementById('formDespesa');
 if (formDespesa) {
     formDespesa.addEventListener('submit', function (event) {
 
-    event.preventDefault();
+        event.preventDefault();
 
-    let nome = document.getElementById('nomeDespesa').value;
+        let nome = document.getElementById('nomeDespesa').value;
 
-    let valor = Number(document.getElementById('valorDespesa').value);
+        let valor = Number(document.getElementById('valorDespesa').value);
 
-    let data = document.getElementById('dataDespesa').value;
+        let data = document.getElementById('dataDespesa').value;
 
-    let categoria = document.getElementById('categoriaDespesa').value;
+        let categoria = document.getElementById('categoriaDespesa').value;
 
-    if (valor <= 0) {
-        alert('Digite um valor válido!');
-        return;
-    }
+        if (valor <= 0) {
+            alert('Digite um valor válido!');
+            return;
+        }
 
-    // SOMAR DESPESA
-    let despesas = Number(document.getElementById('despesas').value) || 0;
+        // SOMAR DESPESA
+        let despesas = Number(document.getElementById('despesas').value) || 0;
 
-    document.getElementById('despesas').value = despesas + valor;
+        document.getElementById('despesas').value = despesas + valor;
 
-    // REMOVER MENSAGEM VAZIA
-    let mensagem = document.getElementById('mensagemVazia');
+        // REMOVER MENSAGEM VAZIA
+        let mensagem = document.getElementById('mensagemVazia');
 
-    if (mensagem) {
-        mensagem.remove();
-    }
+        if (mensagem) {
+            mensagem.remove();
+        }
 
-    // CRIAR ITEM
-    let lista = document.getElementById('listaDespesas');
+        // CRIAR ITEM
+        let lista = document.getElementById('listaDespesas');
 
-    let item = document.createElement('div');
+        let item = document.createElement('div');
 
-    item.className = 'despesa-item';
+        item.className = 'despesa-item';
 
-    let linha = document.createElement('div');
+        let linha = document.createElement('div');
 
-    linha.className = 'linha';
+        linha.className = 'linha';
 
-    let descricao = document.createElement('span');
+        let descricao = document.createElement('span');
 
-    descricao.textContent = nome + ' - ' + categoria;
+        descricao.textContent = nome + ' - ' + categoria;
 
-    let preco = document.createElement('strong');
+        let preco = document.createElement('strong');
 
-    preco.textContent = moeda(valor);
+        preco.textContent = moeda(valor);
 
-    linha.appendChild(descricao);
-    linha.appendChild(preco);
+        linha.appendChild(descricao);
+        linha.appendChild(preco);
 
-    let dataTexto = document.createElement('small');
+        let dataTexto = document.createElement('small');
 
-    dataTexto.className = 'secundario';
+        dataTexto.className = 'secundario';
 
-    dataTexto.textContent = 'Data: ' + data.split('-').reverse().join('/');
+        dataTexto.textContent = 'Data: ' + data.split('-').reverse().join('/');
 
-    item.appendChild(linha);
-    item.appendChild(dataTexto);
+        item.appendChild(linha);
+        item.appendChild(dataTexto);
 
-    lista.appendChild(item);
+        lista.appendChild(item);
 
-    // ATUALIZAR SALDO
-    calcularSaldo();
+        // ATUALIZAR SALDO
+        calcularSaldo();
 
-    // LIMPAR FORMULÁRIO
-    document.getElementById('formDespesa').reset();
+        // LIMPAR FORMULÁRIO
+        document.getElementById('formDespesa').reset();
 
-    // FECHAR MODAL
-    fecharModal();
+        // FECHAR MODAL
+        fecharModal();
     });
 }
 

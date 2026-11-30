@@ -10,12 +10,8 @@ use Illuminate\Support\Facades\Auth;
 // ==========================================
 
 Route::get('/', function () {
-    return view('tela-primaria', [
-        'rendasMensais' => collect(),
-        'totalRendas' => 0,
-    ]);
+    return view('tela-inicial');
 })->name('tela-inicial');
-
 // ==========================================
 // LOGIN
 // ==========================================
