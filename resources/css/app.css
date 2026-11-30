@@ -46,6 +46,10 @@ body {
     transition: background 0.3s ease, color 0.3s ease;
 }
 
+* {
+    box-sizing: border-box;
+}
+
 /* =========================================
    MENU LATERAL
 ========================================= */
@@ -74,13 +78,33 @@ body {
     }
 }
 
+/* LINKS DO MENU */
+
 .menu a {
-    display: block;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
     padding: 13px;
     color: var(--cor-bege);
     text-decoration: none;
     border-radius: 12px;
     transition: background 0.2s ease, color 0.2s ease;
+}
+
+/* ÍCONES DO MENU */
+
+.menu a i,
+.menu a .bi {
+    min-width: 20px;
+    text-align: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+/* TEXTO DO MENU */
+
+.menu a span {
+    line-height: 1.5;
 }
 
 .menu a:hover,
@@ -90,9 +114,27 @@ body {
     color: white !important;
 }
 
-/* SAIR */
+/* LOGO */
+
+.menu h4 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.menu h4 i {
+    flex-shrink: 0;
+}
+
+/* =========================================
+   SAIR
+========================================= */
 
 .menu-sair {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     width: 100%;
     text-align: left;
     padding: 13px;
@@ -100,6 +142,10 @@ body {
     text-decoration: none;
     border-radius: 10px;
     transition: color 160ms ease, background-color 160ms ease;
+}
+
+.menu-sair i {
+    flex-shrink: 0;
 }
 
 .menu-sair:hover {
@@ -121,9 +167,11 @@ body {
     transition: background 0.3s ease, box-shadow 0.3s ease;
 }
 
-.row.g-3.mb-4 > .col-md-4 > .cartao {
+.row.g-3.mb-4>.col-md-4>.cartao {
     height: 100%;
 }
+
+/* CABEÇALHO DOS CARTÕES */
 
 .cartao-cabecalho {
     background: var(--cor-menu);
@@ -138,6 +186,20 @@ body {
 .cartao-cabecalho small {
     display: block;
     opacity: 60%;
+}
+
+/* ALINHAMENTO DOS TÍTULOS */
+
+.cartao h5,
+.cartao h4 {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cartao h5 i,
+.cartao h4 i {
+    flex-shrink: 0;
 }
 
 .cartao:hover {
@@ -175,20 +237,53 @@ body {
 
 .botao {
     font-size: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
     transition: transform 0.2s ease;
 }
 
+.botao i,
+.botao .bi {
+    flex-shrink: 0;
+    line-height: 1;
+}
+
 .botao:hover {
-    transform: scale(1.05);
+    transform: scale(1.03);
 }
 
 .botao-nova-despesa {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
     transition: padding 160ms ease;
+}
+
+.botao-nova-despesa i {
+    flex-shrink: 0;
 }
 
 .botao-nova-despesa:hover {
     padding-block: calc(var(--bs-btn-padding-y) + 1px);
     padding-inline: calc(var(--bs-btn-padding-x) + 1px);
+}
+
+/* BOTÕES BOOTSTRAP */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn i,
+.btn .bi {
+    flex-shrink: 0;
+    line-height: 1;
 }
 
 /* BOTÃO VERDE */
@@ -506,9 +601,14 @@ html[data-bs-theme='dark'] .progress {
 ========================================= */
 
 @media (max-width: 767px) {
+
     .menu {
         min-height: auto;
         padding: 15px;
+    }
+
+    .menu a {
+        align-items: center;
     }
 
     .painel-principal {
@@ -528,4 +628,8 @@ html[data-bs-theme='dark'] .progress {
         font-size: 20px;
     }
 
+    .btn,
+    button {
+        max-width: 100%;
+    }
 }
