@@ -2,14 +2,18 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Entrada;
-use App\Models\EntradaMensal;
 use Illuminate\Http\Request;
+<<<<<<< HEAD
+=======
+use Illuminate\Support\Facades\Auth;
+use App\Models\Entrada;
+>>>>>>> 3b89570ca8eee5e1258566af0dde96fe697a48a0
 
 class EntradaController extends Controller
 {
     public function index()
     {
+<<<<<<< HEAD
         $mes = now()->month;
         $ano = now()->year;
 
@@ -41,6 +45,19 @@ class EntradaController extends Controller
             'totalEntradas',
             'mes',
             'ano'
+=======
+        // Busca somente as entradas do usuário logado.
+        $entradas = Auth::user()->entradas()
+            ->latest()
+            ->get();
+
+        // Soma os valores das entradas.
+        $totalEntradas = $entradas->sum('valor');
+
+        return view('entradas', compact(
+            'entradas',
+            'totalEntradas'
+>>>>>>> 3b89570ca8eee5e1258566af0dde96fe697a48a0
         ));
     }
 
@@ -52,6 +69,7 @@ class EntradaController extends Controller
             'tipo' => 'required|in:fixa,variavel',
         ]);
 
+<<<<<<< HEAD
         $entrada = Entrada::create($dados);
 
         //Salva tambem o valor no mes atual.
@@ -61,9 +79,14 @@ class EntradaController extends Controller
             'valor' => $entrada->valor,
             'recebida' => false,
         ]);
+=======
+        // Cadastra a entrada vinculada ao usuário logado.
+        Auth::user()->entradas()->create($dados);
+>>>>>>> 3b89570ca8eee5e1258566af0dde96fe697a48a0
 
         return redirect()->route('entradas.index')->with('success', 'Entrada cadastrada com sucesso!');
     }
+<<<<<<< HEAD
     public function atualizarValor(Request $request, EntradaMensal $entrada)
     {
         $dados = $request->validate([
@@ -87,4 +110,6 @@ class EntradaController extends Controller
 
         return redirect()->route('entradas.index')->with('success', 'Situação atualizada com sucesso!');
     }
+=======
+>>>>>>> 3b89570ca8eee5e1258566af0dde96fe697a48a0
 }
