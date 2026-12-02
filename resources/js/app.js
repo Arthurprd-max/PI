@@ -153,81 +153,110 @@ if (formRenda) {
 }
 
 
-// CADASTRAR DESPESA
-const formDespesa = document.getElementById('formDespesa');
-if (formDespesa) {
-    formDespesa.addEventListener('submit', function (event) {
 
+// CADASTRAR SAÍDA
+const formDespesa = document.getElementById('formDespesa');
+
+if (formDespesa) {
+    formDespesa.addEventListener('submit', async function (event) {
         event.preventDefault();
 
-        let nome = document.getElementById('nomeDespesa').value;
-
-        let valor = Number(document.getElementById('valorDespesa').value);
-
-        let data = document.getElementById('dataDespesa').value;
-
-        let categoria = document.getElementById('categoriaDespesa').value;
+        const valor = Number(
+            document.getElementById('valorDespesa').value
+        );
 
         if (valor <= 0) {
             alert('Digite um valor válido!');
             return;
         }
 
-        // SOMAR DESPESA
-        let despesas = Number(document.getElementById('despesas').value) || 0;
+        try {
+            const response = await fetch(formDespesa.action, {
+                method: 'POST',
+                body: new FormData(formDespesa),
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Accept': 'application/json'
+                }
+            });
 
-        document.getElementById('despesas').value = despesas + valor;
+            if (!response.ok) {
+                const erro = await response.text();
+                console.error('Erro:', response.status, erro);
 
-        // REMOVER MENSAGEM VAZIA
-        let mensagem = document.getElementById('mensagemVazia');
+                alert('Não foi possível cadastrar a saída.');
+                return;
+            }
 
-        if (mensagem) {
-            mensagem.remove();
+            alert('Saída cadastrada com sucesso!');
+
+            formDespesa.reset();
+
+            fecharModal();
+
+            window.location.reload();
+
+        } catch (error) {
+            console.error(error);
+            alert('Falha na comunicação com o servidor.');
         }
-
-        // CRIAR ITEM
-        let lista = document.getElementById('listaDespesas');
-
-        let item = document.createElement('div');
-
-        item.className = 'despesa-item';
-
-        let linha = document.createElement('div');
-
-        linha.className = 'linha';
-
-        let descricao = document.createElement('span');
-
-        descricao.textContent = nome + ' - ' + categoria;
-
-        let preco = document.createElement('strong');
-
-        preco.textContent = moeda(valor);
-
-        linha.appendChild(descricao);
-        linha.appendChild(preco);
-
-        let dataTexto = document.createElement('small');
-
-        dataTexto.className = 'secundario';
-
-        dataTexto.textContent = 'Data: ' + data.split('-').reverse().join('/');
-
-        item.appendChild(linha);
-        item.appendChild(dataTexto);
-
-        lista.appendChild(item);
-
-        // ATUALIZAR SALDO
-        calcularSaldo();
-
-        // LIMPAR FORMULÁRIO
-        document.getElementById('formDespesa').reset();
-
-        // FECHAR MODAL
-        fecharModal();
     });
 }
+
+
+// SOMAR DESPESA
+let despesas = Number(document.getElementById('despesas').value) || 0;
+
+document.getElementById('despesas').value = despesas + valor;
+
+// REMOVER MENSAGEM VAZIA
+let mensagem = document.getElementById('mensagemVazia');
+
+if (mensagem) {
+    mensagem.remove();
+}
+
+// CRIAR ITEM
+let lista = document.getElementById('listaDespesas');
+
+let item = document.createElement('div');
+
+item.className = 'despesa-item';
+
+let linha = document.createElement('div');
+
+linha.className = 'linha';
+
+let descricao = document.createElement('span');
+
+descricao.textContent = nome + ' - ' + categoria;
+
+let preco = document.createElement('strong');
+
+preco.textContent = moeda(valor);
+
+linha.appendChild(descricao);
+linha.appendChild(preco);
+
+let dataTexto = document.createElement('small');
+
+dataTexto.className = 'secundario';
+
+dataTexto.textContent = 'Data: ' + data.split('-').reverse().join('/');
+
+item.appendChild(linha);
+item.appendChild(dataTexto);
+
+lista.appendChild(item);
+
+// ATUALIZAR SALDO
+calcularSaldo();
+
+// LIMPAR FORMULÁRIO
+document.getElementById('formDespesa').reset();
+
+// FECHAR MODAL
+fecharModal();
 
 // CALCULAR AO ABRIR
 calcularSaldo();

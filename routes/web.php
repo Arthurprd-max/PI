@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\EntradaController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-
+use App\Http\Controllers\SaidaController;
 // ==========================================
 // TELA INICIAL
 // ==========================================
@@ -81,11 +81,23 @@ Route::middleware('auth')->group(function () {
     // TELA PRINCIPAL
     Route::get('/tela-primaria', function () {
 
-        $totalEntradas = Auth::user()->entradas()->sum('valor');
+        /** @var \App\Models\User $usuario */
+        $usuario = Auth::user();
 
-        return view('tela-primaria', compact('totalEntradas'));
+        $totalEntradas = $usuario->entradas()->sum('valor');
+
+        $totalSaidas = $usuario->saidas()->sum('valor');
+
+        $saidas = $usuario->saidas()
+            ->latest()
+            ->get();
+
+        return view('tela-primaria', compact(
+            'totalEntradas',
+            'totalSaidas',
+            'saidas'
+        ));
     })->name('tela-primaria');
-
     // LOGOUT
     Route::post('/logout', function (Request $request) {
 
@@ -128,4 +140,8 @@ Route::middleware('auth')->group(function () {
     // ADICIONAR ENTRADA
     Route::post('/entradas', [EntradaController::class, 'store'])
         ->name('entradas.store');
+
+    // ADICIONAR SAÍDA
+    Route::post('/saidas', [SaidaController::class, 'store'])
+        ->name('saidas.store');
 });

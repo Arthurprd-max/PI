@@ -9,7 +9,10 @@ class EntradaController extends Controller
 {
     public function index()
     {
-        $entradas = Auth::user()->entradas()
+        /** @var \App\Models\User $usuario */
+        $usuario = Auth::user();
+
+        $entradas = $usuario->entradas()
             ->latest()
             ->get();
 
@@ -27,7 +30,10 @@ class EntradaController extends Controller
             'data' => 'required|date',
         ]);
 
-        Auth::user()->entradas()->create($dados);
+        /** @var \App\Models\User $usuario */
+        $usuario = Auth::user();
+
+        $usuario->entradas()->create($dados);
 
         return redirect()->route('entradas.index')->with('success', 'Entrada cadastrada com sucesso!');
     }

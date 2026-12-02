@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Entrada;
+use App\Models\Saida;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -34,8 +35,12 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
-    public function entradas()
+    public function entradas(): HasMany
     {
         return $this->hasMany(Entrada::class);
+    }
+    public function saidas(): HasMany
+    {
+        return $this->hasMany(Saida::class);
     }
 }
