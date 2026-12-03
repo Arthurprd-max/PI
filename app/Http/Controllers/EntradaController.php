@@ -35,6 +35,7 @@ class EntradaController extends Controller
 
         $usuario->entradas()->create($dados);
 
-        return redirect()->route('entradas.index')->with('success', 'Entrada cadastrada com sucesso!');
+        return redirect()->route('tela-primaria')
+            ->with('success', 'Entrada cadastrada com sucesso!');
     }
 }

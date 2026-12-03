@@ -34,8 +34,8 @@
                     <i class="bi bi-house"></i> Início
                 </a>
 
-                <a href="#resumo-despesas">
-                    <i class="bi bi-card-list"></i> Resumo
+                <a href="#movimentacoes">
+                    <i class="bi bi-arrow-left-right"></i> Movimentações
                 </a>
 
                 <a href="#metas">
@@ -49,7 +49,7 @@
 
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
-                    <button type="submit" class="btn btn-link menu-sair">
+                    <button type="submit" class="btn  menu-sair">
                         <i class="bi bi-box-arrow-left"></i> Sair
                     </button>
                 </form>
@@ -305,10 +305,10 @@
 
                     <div class="cartao-cabecalho">
 
-                        <h3><i class="bi bi-pie-chart-fill" style="padding-right:10px;"></i>Distribuição do dinheiro
+                        <h3><i class="bi bi-pie-chart-fill" style="padding-right:10px;"></i>Dica de investimentos
                         </h3>
                         <small>
-                            Veja como seu dinheiro restante será dividido.
+                            Veja como seu dinheiro restante pode ser dividido.
                         </small>
                     </div>
 
@@ -400,7 +400,7 @@
                     <div class="meta-cabecalho d-flex justify-content-between align-items-center">
                         <div>
                             <h3 class="mb-1">🎯 Minhas Metas</h3>
-                            <small>Acompanhe seus objetivos financeiros</small>
+                            <small>Acompanhe seus objetivos financeiros.</small>
                         </div>
 
                         <button class="btn btn-light btn-sm" data-bs-toggle="modal" data-bs-target="#modalNovaMeta">
@@ -665,32 +665,44 @@
                 renderizarMetas();
                 </script>
 
-                <!-- RESUMO DAS DESPESAS -->
-                <div class="cartao mb-4" id="resumo-despesas">
+                <!-- MOVIMENTAÇÕES -->
+                <div class="cartao mb-4" id="movimentacoes">
 
                     <div class="cartao-cabecalho">
 
-                        <h3><i class="bi bi-card-list" style="padding-right:10px;"></i>Resumo das despesas</h3>
+                        <h3><i class="bi bi-arrow-left-right" style="padding-right:10px;"></i>Movimentações</h3>
+                        <small>Tenha controle sobre todas as suas movimentações.</small>
                     </div>
 
-                    <div id="listaDespesas">
+                    <div id="listaMovimentacoes">
 
-                        @forelse($saidas as $saida)
+                        @forelse($movimentacoes as $movimentacao)
 
-                        <div class="despesa-item">
+                        <div class="movimentacao-item {{ $movimentacao->tipo_movimentacao }}">
 
                             <div class="linha">
-                                <span>
-                                    {{ $saida->descricao }} - {{ $saida->categoria }}
-                                </span>
+                                <div class="movimentacao-descricao">
+                                    @if($movimentacao->tipo_movimentacao === 'renda')
+                                    <i class="bi bi-arrow-up-circle-fill"></i>
+                                    <span>
+                                        {{ $movimentacao->descricao }} - {{ ucfirst($movimentacao->tipo) }}
+                                    </span>
+                                    @else
+                                    <i class="bi bi-arrow-down-circle-fill"></i>
+                                    <span>
+                                        {{ $movimentacao->descricao }} - {{ $movimentacao->categoria }}
+                                    </span>
+                                    @endif
+                                </div>
 
                                 <strong>
-                                    R$ {{ number_format($saida->valor, 2, ',', '.') }}
+                                    {{ $movimentacao->tipo_movimentacao === 'renda' ? '+' : '-' }}
+                                    R$ {{ number_format($movimentacao->valor, 2, ',', '.') }}
                                 </strong>
                             </div>
 
                             <small class="secundario">
-                                Data: {{ $saida->data->format('d/m/Y') }}
+                                Data: {{ $movimentacao->data->format('d/m/Y') }}
                             </small>
 
                         </div>
@@ -698,7 +710,7 @@
                         @empty
 
                         <p id="mensagemVazia">
-                            Nenhuma despesa cadastrada.
+                            Nenhuma movimentação cadastrada.
                         </p>
 
                         @endforelse

@@ -62,6 +62,7 @@ function calcularSaldo() {
 
     const rendaInput = document.getElementById('rendas');
     const despesaInput = document.getElementById('despesas');
+
     if (!rendaInput || !despesaInput) {
         return;
     }
@@ -70,28 +71,37 @@ function calcularSaldo() {
     let despesa = Number(despesaInput.value) || 0;
 
     let saldo = renda - despesa;
-
     let restante = Math.max(saldo, 0);
 
     document.getElementById('saldo').innerHTML = moeda(saldo);
+
     document.dispatchEvent(new CustomEvent('saldo-financeiro-atualizado', {
         detail: { saldo }
     }));
 
     document.getElementById('dinheiroRestante').innerHTML = moeda(restante);
 
-    // DIVIDIR DINHEIRO
-    let sos = restante * 0.40;
-    let investimento = restante * 0.35;
-    let lazer = restante * 0.25;
+    const valorSOS = document.getElementById('valorSOS');
+    const valorInvestimento = document.getElementById('valorInvestimento');
+    const valorLazer = document.getElementById('valorLazer');
 
-    // MOSTRAR VALORES
-    document.getElementById('valorSOS').innerHTML = moeda(sos);
+    if (valorSOS) {
+        valorSOS.innerHTML = moeda(restante * 0.40);
+    }
 
-    document.getElementById('valorInvestimento').innerHTML = moeda(investimento);
+    if (valorInvestimento) {
+        valorInvestimento.innerHTML = moeda(restante * 0.35);
+    }
 
-    document.getElementById('valorLazer').innerHTML = moeda(lazer);
+    if (valorLazer) {
+        valorLazer.innerHTML = moeda(restante * 0.25);
+    }
 }
+
+// EXECUTAR QUANDO A PÁGINA CARREGAR
+document.addEventListener('DOMContentLoaded', function () {
+    calcularSaldo();
+});
 
 // ATUALIZAR VALORES
 const rendaInput = document.getElementById('rendas');

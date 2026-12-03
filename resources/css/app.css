@@ -131,21 +131,29 @@ body {
    SAIR
 ========================================= */
 
-.menu-sair {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
+.menu form {
     width: 100%;
-    text-align: left;
-    padding: 13px;
-    color: var(--cor-bege);
-    text-decoration: none;
-    border-radius: 10px;
-    transition: color 160ms ease, background-color 160ms ease;
 }
 
-.menu-sair i {
+.menu .btn.menu-sair {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 13px;
+    width: 100%;
+    color: var(--cor-bege);
+    text-decoration: none;
+    text-align: left;
+    border-radius: 12px;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.menu .btn.menu-sair i {
+    min-width: 20px;
+    text-align: center;
     flex-shrink: 0;
+    margin-top: 2px;
 }
 
 .menu-sair:hover {
@@ -208,6 +216,47 @@ body {
 
 #resumo-despesas {
     scroll-margin-top: 24px;
+}
+
+#movimentacoes {
+    scroll-margin-top: 24px;
+}
+
+.movimentacao-item {
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+}
+
+.movimentacao-item.renda {
+    background: rgba(57, 192, 98, 0.12);
+}
+
+.movimentacao-item.despesa {
+    background: rgba(179, 82, 82, 0.10);
+}
+
+.movimentacao-descricao {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.movimentacao-item.renda .movimentacao-descricao i,
+.movimentacao-item.renda strong {
+    color: #218739;
+}
+
+.movimentacao-item.despesa .movimentacao-descricao i,
+.movimentacao-item.despesa strong {
+    color: #b35252;
+}
+
+.movimentacao-item .linha {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
 }
 
 /* =========================================
@@ -446,7 +495,7 @@ html[data-bs-theme='dark'] .menu {
 
 html[data-bs-theme='dark'] .menu a,
 html[data-bs-theme='dark'] .menu-sair {
-    color: var(--cor-texto);
+    color: var(--cor-texto) !important;
 }
 
 html[data-bs-theme='dark'] .menu a:hover,
@@ -457,7 +506,7 @@ html[data-bs-theme='dark'] .menu a.ativo {
 
 html[data-bs-theme='dark'] .menu-sair:hover {
     background: #4C3028;
-    color: #FFD5C9;
+    color: #DCE7D1 !important;
 }
 
 /* CARTÕES ESCUROS */
@@ -607,13 +656,34 @@ html[data-bs-theme='dark'] .progress {
         padding: 15px;
     }
 
-    .menu a {
+    .menu h4 {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .menu a,
+    .menu-sair {
         align-items: center;
+    }
+
+    .menu-sair i {
+        margin-top: 0;
     }
 
     .painel-principal {
         width: 100%;
         margin-left: 0;
+    }
+
+    .painel-principal>div:first-child {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .painel-principal>div:first-child>div {
+        width: 100%;
+        text-align: center;
     }
 
     .cartao {

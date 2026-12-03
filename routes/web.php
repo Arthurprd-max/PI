@@ -92,10 +92,26 @@ Route::middleware('auth')->group(function () {
             ->latest()
             ->get();
 
+        $entradas = $usuario->entradas()
+            ->latest()
+            ->get();
+
+        $movimentacoes = $entradas->map(function ($entrada) {
+            $entrada->tipo_movimentacao = 'renda';
+            return $entrada;
+        })->concat($saidas->map(function ($saida) {
+            $saida->tipo_movimentacao = 'despesa';
+            return $saida;
+        }))->sortByDesc(function ($movimentacao) {
+            return $movimentacao->data;
+        })->values();
+
         return view('tela-primaria', compact(
             'totalEntradas',
             'totalSaidas',
-            'saidas'
+            'saidas',
+            'entradas',
+            'movimentacoes'
         ));
     })->name('tela-primaria');
     // LOGOUT

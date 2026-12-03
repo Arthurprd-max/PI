@@ -18,6 +18,7 @@ class Entrada extends Model
     ];
     protected $casts = [
         'valor' => 'decimal:2',
+        'data' => 'date',
     ];
 
     public function user()

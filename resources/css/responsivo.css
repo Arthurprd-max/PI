@@ -15,9 +15,7 @@
     }
 
     .imgheader {
-        margin-right: 0;
-        text-align: center;
-        flex: 100%;
+        display: none;
     }
 
     .servisos {
