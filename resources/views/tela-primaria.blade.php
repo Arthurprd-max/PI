@@ -106,7 +106,7 @@
                                 <div class="mb-3">
                                     <label for="valorRenda" class="form-label">Valor da renda</label>
                                     <input type="number" id="valorRenda" name="valor" class="form-control"
-                                        placeholder="R$ 0,00" min="" step="" required>
+                                        placeholder="R$ 0,00" min="0.01" step="0.01" required>
                                 </div>
 
                                 <div class="mb-3">
