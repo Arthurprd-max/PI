@@ -1,59 +1,76 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# MEU BOLSO
+## Sistema de Controle e Organização Financeira Pessoal e Familiar
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+---
 
-## About Laravel
+### 1. APRESENTAÇÃO DO PROJETO
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+O Meu Bolso é um sistema desenvolvido com o objetivo de ajudar pessoas a organizarem e administrarem melhor suas finanças pessoais e familiares.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+A plataforma permite registrar rendas, controlar despesas, acompanhar o saldo disponível e planejar metas financeiras. Sua proposta é tornar a organização do dinheiro mais simples, prática e acessível.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 2. OBJETIVO DO SISTEMA
 
-## Learning Laravel
+O principal objetivo do Meu Bolso é proporcionar maior controle sobre a vida financeira dos usuários, facilitando o acompanhamento dos ganhos e gastos e incentivando uma utilização mais consciente do dinheiro.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### 3. FUNCIONAMENTO
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+O sistema funciona por meio do cadastro e da organização das movimentações financeiras. O usuário poderá:
 
-## Laravel Sponsors
+- Criar uma conta e acessar sua área pessoal.
+- Registrar suas rendas mensais e extras.
+- Cadastrar despesas e compromissos financeiros.
+- Acompanhar o saldo após os descontos.
+- Registrar metas e objetivos financeiros.
+- Visualizar informações sobre sua organização financeira.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### 4. PRINCIPAIS FUNCIONALIDADES
 
-### Premium Partners
+- Cadastro e login de usuários.
+- Gerenciamento de rendas.
+- Controle de despesas.
+- Acompanhamento do saldo disponível.
+- Organização financeira mensal.
+- Cadastro de metas financeiras.
+- Divisão automática do saldo restante.
+- Histórico de movimentações.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### 5. PLANEJAMENTO FINANCEIRO
 
-## Contributing
+Uma das propostas do Meu Bolso é ajudar o usuário a organizar o dinheiro restante após o desconto das despesas e das metas.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+O valor disponível será dividido da seguinte forma:
 
-## Code of Conduct
+- **40%:** Reserva de emergência.
+- **35%:** Investimentos.
+- **25%:** Lazer.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Essa divisão busca incentivar o equilíbrio entre segurança financeira, planejamento e qualidade de vida.
 
-## Security Vulnerabilities
+### 6. TECNOLOGIAS UTILIZADAS
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+O desenvolvimento do projeto utiliza tecnologias voltadas à criação de aplicações web:
 
-## License
+- PHP e Laravel: desenvolvimento do sistema.
+- MySQL: armazenamento dos dados.
+- HTML, CSS e JavaScript: estrutura, aparência e interatividade.
+- Bootstrap: organização da interface.
+- Git e GitHub: controle de versões e armazenamento do código.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### 7. PÚBLICO-ALVO
+
+O sistema é destinado a todos que desejam ter maior controle sobre suas finanças e melhorar sua organização financeira.
+
+### 8. SEGURANÇA
+
+O Meu Bolso busca proteger as informações dos usuários por meio de autenticação, proteção de senhas, validação dos dados e controle de acesso às informações financeiras.
+
+### 9. CONSIDERAÇÕES FINAIS
+
+O Meu Bolso é uma solução tecnológica criada para facilitar o controle financeiro pessoal e familiar. Seu propósito é ajudar os usuários a compreenderem melhor sua situação financeira, organizarem seus gastos e planejarem seus objetivos.
+
+Por meio de uma plataforma simples e organizada, o projeto busca incentivar hábitos financeiros mais conscientes e contribuir para uma vida financeira equilibrada.
+
+---
+
+**MEU BOLSO – SEU DINHEIRO SOB CONTROLE.**
